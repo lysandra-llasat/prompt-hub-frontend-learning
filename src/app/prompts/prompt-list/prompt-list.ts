@@ -1,8 +1,7 @@
-import { Component, inject, signal } from '@angular/core'
-import { PromptCard } from '../prompt-card/prompt-card'
-import { PromptService } from '../prompt-service'
-import { prompt } from '../prompt.model'
+import { Component, inject } from '@angular/core';
 import { AsyncPipe } from '@angular/common';
+import { PromptCard } from '../prompt-card/prompt-card';
+import { PromptService } from '../prompt-service';
 
 @Component({
   selector: 'app-prompt-list',
@@ -11,11 +10,9 @@ import { AsyncPipe } from '@angular/common';
   styleUrl: './prompt-list.scss',
 })
 export class PromptList {
- PromptService = inject(PromptService)
 
- prompts$ = this.PromptService.getPrompts()
+  private readonly promptService = inject(PromptService);
 
- }
-  
-  
+  prompts$ = this.promptService.getPrompts();
 
+}
